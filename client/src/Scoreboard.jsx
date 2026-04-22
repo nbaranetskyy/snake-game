@@ -19,7 +19,7 @@ export default function Scoreboard({ scores }) {
         marginBottom: 10,
         textAlign: 'center',
       }}>
-        TOP 10 SCORES
+        TOP 15 SCORES
       </div>
 
       {scores.length === 0 ? (
