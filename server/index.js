@@ -23,7 +23,7 @@ function writeScores(scores) {
   fs.writeFileSync(SCORES_FILE, JSON.stringify(scores, null, 2));
 }
 
-app.get('/api/scores', (req, res) => {
+app.get('/api/scores', (_req, res) => {
   res.json(readScores());
 });
 
@@ -40,7 +40,7 @@ app.post('/api/scores', (req, res) => {
     date: new Date().toISOString(),
   });
   scores.sort((a, b) => b.score - a.score);
-  const top10 = scores.slice(0, 10);
+  const top10 = scores.slice(0, 15);
   writeScores(top10);
   res.json(top10);
 });

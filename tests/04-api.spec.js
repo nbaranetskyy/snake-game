@@ -53,19 +53,19 @@ test('TC-031 Scores persist in file', async ({ request }) => {
   expect(file[0].score).toBe(99);
 });
 
-test('TC-032 Only top 10 scores are kept', async ({ request }) => {
-  // Post 11 scores
-  for (let i = 1; i <= 11; i++) {
+test('TC-032 Only top 15 scores are kept', async ({ request }) => {
+  // Post 16 scores
+  for (let i = 1; i <= 16; i++) {
     await request.post(`${API}/api/scores`, { data: { name: `Player${i}`, score: i * 10 } });
   }
 
   const res = await request.get(`${API}/api/scores`);
   const body = await res.json();
 
-  // Only 10 should be returned
-  expect(body).toHaveLength(10);
+  // Only 15 should be returned
+  expect(body).toHaveLength(15);
 
-  // Lowest score (10) should have been dropped — top score should be 110
-  expect(body[0].score).toBe(110);
-  expect(body[9].score).toBe(20); // score of 10 dropped
+  // Lowest score (10) should have been dropped — top score should be 160
+  expect(body[0].score).toBe(160);
+  expect(body[14].score).toBe(20); // score of 10 dropped
 });
