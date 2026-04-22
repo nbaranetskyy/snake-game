@@ -1,0 +1,5 @@
+node_modules/
+client/dist/
+playwright-report/
+test-results/
+server/scores.json

@@ -1,0 +1,72 @@
+TC ID,Area,Title,Preconditions,Steps,Expected Result,Status,Notes
+TC-001,Game Start,Idle screen displays correctly,App is running at localhost:5173,"1. Open browser
+2. Navigate to http://localhost:5173",Pixel snake animation visible. SNAKE title visible. [Enter] START hint visible. No overlapping elements.,Not Run,
+TC-002,Game Start,Speed selector defaults to NORMAL,App is running,"1. Open browser
+2. Navigate to http://localhost:5173",NORMAL button is highlighted in cyan on the speed selector.,Not Run,
+TC-003,Game Start,Press Enter starts the game,Idle screen is visible,"1. Focus browser window
+2. Press Enter",Game board appears. Snake starts moving right. Score badge shows 0. Food (red block) visible on board.,Not Run,
+TC-004,Speed Control,Select SLOW speed before start,Idle screen is visible,"1. Click SLOW button
+2. Press Enter",SLOW button highlights. Game starts. Snake moves noticeably slower than NORMAL.,Not Run,
+TC-005,Speed Control,Select FAST speed before start,Idle screen is visible,"1. Click FAST button
+2. Press Enter",FAST button highlights. Game starts. Snake moves noticeably faster than NORMAL.,Not Run,
+TC-006,Speed Control,Speed selection persists into game,Idle screen is visible,"1. Click FAST
+2. Press Enter
+3. Observe snake speed during gameplay",Snake moves at fast speed throughout the game.,Not Run,
+TC-007,Snake Movement,Arrow Up moves snake up,Game is running. Snake moving right.,"1. Press Arrow Up","Snake changes direction upward. No 180° reversal if moving down.",Not Run,
+TC-008,Snake Movement,Arrow Down moves snake down,Game is running. Snake moving right.,"1. Press Arrow Down",Snake changes direction downward.,Not Run,
+TC-009,Snake Movement,Arrow Left moves snake left,Game is running. Snake moving right.,"1. Press Arrow Right to go right
+2. Press Arrow Up
+3. Press Arrow Left",Snake changes direction to left.,Not Run,
+TC-010,Snake Movement,Arrow Right moves snake right,Game is running. Snake moving left.,"1. Press Arrow Up
+2. Press Arrow Right",Snake changes direction to right.,Not Run,
+TC-011,Snake Movement,180 degree reversal is blocked,Game is running. Snake moving right.,"1. Press Arrow Left",Snake continues moving right. Direction does not reverse.,Not Run,
+TC-012,Snake Movement,Snake grows after eating food,Game is running,"1. Navigate snake to the red food block","Snake length increases by 1. Score increments by 1. New food appears on board.",Not Run,
+TC-013,Food,Food is visible on board at game start,Game is running,"1. Press Enter to start
+2. Observe board",One red block is visible on the board.,Not Run,
+TC-014,Food,Food respawns after being eaten,Game is running,"1. Navigate snake to food
+2. Eat the food",Old food disappears. New red food block appears in a different location.,Not Run,
+TC-015,Food,Food never spawns on snake body,Game is running. Snake is long (5+ blocks).,"1. Eat several food items
+2. Observe each new food spawn location",Food never appears on top of any snake segment.,Not Run,
+TC-016,Collision,Wall collision on top edge ends game,Game is running,"1. Move snake toward top wall
+2. Keep moving up until hitting wall",GAME OVER overlay appears. Score is displayed correctly.,Not Run,
+TC-017,Collision,Wall collision on bottom edge ends game,Game is running,"1. Move snake toward bottom wall
+2. Keep moving down until hitting wall",GAME OVER overlay appears. Score is displayed correctly.,Not Run,
+TC-018,Collision,Wall collision on left edge ends game,Game is running,"1. Move snake toward left wall
+2. Keep moving left until hitting wall",GAME OVER overlay appears. Score is displayed correctly.,Not Run,
+TC-019,Collision,Wall collision on right edge ends game,Game is running,"1. Move snake toward right wall
+2. Keep moving right until hitting wall",GAME OVER overlay appears. Score is displayed correctly.,Not Run,
+TC-020,Collision,Self collision ends game,Game is running,"1. Navigate snake in a loop to collide with its own body",GAME OVER overlay appears. Score is displayed correctly.,Not Run,
+TC-021,Scoring,Score increments on food pickup,Game is running,"1. Navigate snake to food
+2. Eat 3 food items",Score badge on canvas increments by 1 for each food eaten. Shows correct total.,Not Run,
+TC-022,Scoring,Score badge visible during gameplay,Game has started,"1. Observe top-left corner of canvas",Score badge with current score is visible on the canvas during play.,Not Run,
+TC-023,Scoring,Score badge hidden on overlays,Game is on idle or game over screen,"1. Observe the canvas",Score badge is not visible on start or game over screen.,Not Run,
+TC-024,Game Over,Game over overlay shows correct score,Player dies with score of 5,"1. Eat 5 food items
+2. Hit a wall",GAME OVER overlay displays Score: 5.,Not Run,
+TC-025,Game Over,Name input accepts text,Game over overlay is visible,"1. Click name input field
+2. Type a name",Text appears in the input field.,Not Run,
+TC-026,Game Over,Submit with name saves score and restarts,Game over overlay is visible,"1. Type name in input
+2. Click SUBMIT & PLAY AGAIN",Score is submitted. Leaderboard updates. Game restarts to idle screen.,Not Run,
+TC-027,Game Over,Press Enter on game over submits score,Game over overlay is visible. Name typed.,"1. Type name
+2. Press Enter",Same result as clicking SUBMIT & PLAY AGAIN.,Not Run,
+TC-028,Game Over,Submit with blank name still restarts,Game over overlay is visible,"1. Leave name input empty
+2. Click SUBMIT & PLAY AGAIN",Game restarts without submitting a score. Leaderboard unchanged.,Not Run,
+TC-029,Scoreboard API,POST score saves to server,Server is running on port 3001,"1. Send POST /api/scores with {name: 'Test', score: 10}
+2. Check server/scores.json",Score appears in scores.json sorted by score descending.,Not Run,
+TC-030,Scoreboard API,GET scores returns top 10,Server has existing scores,"1. Send GET /api/scores",Returns JSON array of up to 10 scores sorted by score descending.,Not Run,
+TC-031,Scoreboard API,Scores persist after server restart,Score has been saved,"1. Stop server (Ctrl+C)
+2. Restart server (npm run dev)
+3. GET /api/scores",Previously saved scores are still returned.,Not Run,
+TC-032,Scoreboard API,Only top 10 scores are kept,Server has 10 scores,"1. Submit an 11th score lower than all existing
+2. GET /api/scores",Lowest score is dropped. Only top 10 remain.,Not Run,
+TC-033,Scoreboard UI,Top 10 scores displayed on right panel,Scores exist on server,"1. Load the app
+2. Observe the right panel",Up to 10 scores listed with rank number name and score.,Not Run,
+TC-034,Scoreboard UI,Scores sorted highest to lowest,Multiple scores exist,"1. Submit scores in random order
+2. Observe scoreboard",Scores appear in descending order with highest at top.,Not Run,
+TC-035,Scoreboard UI,Top 3 have gold silver bronze accents,At least 3 scores exist,"1. Observe scoreboard",Rank 1 has gold accent. Rank 2 silver. Rank 3 bronze.,Not Run,
+TC-036,Scoreboard UI,Empty scoreboard shows placeholder,No scores saved,"1. Delete server/scores.json
+2. Restart server
+3. Load app","Scoreboard shows ""no scores yet"" message.",Not Run,
+TC-037,Edge Cases,Very long name is truncated,Game over screen visible,"1. Type a name longer than 20 characters
+2. Submit",Input caps at 20 characters. Score is saved with truncated name.,Not Run,
+TC-038,Edge Cases,Score of 0 can be submitted,Game over screen with score 0,"1. Die immediately without eating food
+2. Enter name and submit",Score of 0 is submitted and appears in leaderboard if in top 10.,Not Run,
